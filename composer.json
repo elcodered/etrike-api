@@ -46,7 +46,7 @@
             "@php artisan migrate --seed"
         ],
         "dev": [
-            "@php artisan serve --host=127.0.0.1 --port=8017"
+            "sh scripts/serve.sh"
         ],
         "test": [
             "@php artisan config:clear --ansi",
