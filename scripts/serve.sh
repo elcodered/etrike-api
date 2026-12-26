@@ -27,4 +27,8 @@ else
     fi
 fi
 
+# Symfony honors PHP_BINARY when spawning the server; pin it to our selection.
+PHP_BINARY=$("$PHP_BIN" -r 'echo PHP_BINARY;')
+export PHP_BINARY
+
 exec "$PHP_BIN" artisan serve --host=127.0.0.1 --port=8017 "$@"

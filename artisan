@@ -6,6 +6,13 @@ use Symfony\Component\Console\Input\ArgvInput;
 
 define('LARAVEL_START', microtime(true));
 
+// Route direct development-server launches through the supported PHP selector.
+if (($argv[1] ?? null) === 'serve' && (PHP_VERSION_ID < 80200 || PHP_VERSION_ID >= 80600)) {
+    fwrite(STDERR, "Selecting a supported PHP runtime for the development server...\n");
+    passthru('sh '.escapeshellarg(__DIR__.'/scripts/serve.sh').' '.implode(' ', array_map('escapeshellarg', array_slice($argv, 2))), $status);
+    exit($status);
+}
+
 // Register the Composer autoloader...
 require __DIR__.'/vendor/autoload.php';
 
